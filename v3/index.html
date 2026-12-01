@@ -627,14 +627,13 @@ else {
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } }), { threshold: 0 });
 document.querySelectorAll(".rv,[data-io]").forEach(el => STATIC ? el.classList.add("in-view") : io.observe(el));
 
-/* hero: perspective tilt that follows the cursor (desktop only) */
+/* hero: the name behind the photo shifts in perspective with the cursor; the photo stays still (desktop only) */
 (() => {
   const hero = document.querySelector(".hero"), inner = document.querySelector(".portrait .p-inner"), name = document.querySelector(".hero-name");
   if (STATIC || !matchMedia("(hover:hover) and (pointer:fine) and (min-width:769px)").matches) return;
   let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
   const tick = () => {
     x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-    inner.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 6}deg) translate3d(${x * 10}px, ${y * 6}px, 0)`;
     name.style.transform = `translateY(6%) rotateY(${x * -5}deg) rotateX(${y * 4}deg) translate3d(${x * -26}px, ${y * -10}px, 0)`;
     raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.0005) ? requestAnimationFrame(tick) : 0;
   };
