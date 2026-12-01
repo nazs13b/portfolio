@@ -125,13 +125,16 @@ html.shot .hero-fade{height:234px}
 .portrait{position:absolute;z-index:20;bottom:0;left:50%;transform:translateX(-50%);height:86vh;width:80vw;pointer-events:none}
 @media (min-width:640px){.portrait{width:48vw}}
 @media (min-width:1024px){.portrait{width:36vw}}
-.portrait .p-inner{position:absolute;inset:0}
+.portrait{perspective:1400px}
+.portrait .p-inner{position:absolute;inset:0;transform-origin:50% 85%;will-change:transform}
+.hero{perspective:1600px}
+.hero-name{will-change:transform}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;user-select:none;-webkit-user-drag:none}
 .portrait .p-img{opacity:0;transform:translateY(3%);transition:opacity 1100ms ease-out,transform 1400ms var(--ease-expo)}
 .portrait .p-img.on{opacity:1;transform:none}
 
 .hero-fade{position:absolute;inset-inline:0;bottom:0;z-index:20;height:26vh;background:linear-gradient(to bottom,transparent,#08080a);pointer-events:none}
-.hero-name{position:absolute;z-index:10;inset-inline:0;bottom:0;transform:translateY(6%);display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);text-transform:uppercase;line-height:.84;letter-spacing:-0.01em;color:var(--accent);font-size:13rem;font-weight:400;transition:transform 1200ms var(--ease-expo)}
+.hero-name{position:absolute;z-index:10;inset-inline:0;bottom:0;transform:translateY(6%);display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);text-transform:uppercase;line-height:.84;letter-spacing:-0.01em;color:var(--accent);font-size:13rem;font-weight:400}
 @media (min-width:640px){.hero-name{font-size:min(28rem,41vh)}}
 .hero-name .row{display:block;white-space:nowrap;overflow:hidden;padding-block:.08em .05em;margin-block:-.08em -.05em}
 .ch{display:inline-block;transform:translateY(100%);opacity:0;transition:transform 900ms var(--ease-expo),opacity 900ms var(--ease-expo);transition-delay:calc(var(--d) * 1ms)}
@@ -623,6 +626,22 @@ else {
 /* in-view reveals */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } }), { threshold: 0 });
 document.querySelectorAll(".rv,[data-io]").forEach(el => STATIC ? el.classList.add("in-view") : io.observe(el));
+
+/* hero: perspective tilt that follows the cursor (desktop only) */
+(() => {
+  const hero = document.querySelector(".hero"), inner = document.querySelector(".portrait .p-inner"), name = document.querySelector(".hero-name");
+  if (STATIC || !matchMedia("(hover:hover) and (pointer:fine) and (min-width:769px)").matches) return;
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+  const tick = () => {
+    x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+    inner.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 6}deg) translate3d(${x * 10}px, ${y * 6}px, 0)`;
+    name.style.transform = `translateY(6%) rotateY(${x * -5}deg) rotateX(${y * 4}deg) translate3d(${x * -26}px, ${y * -10}px, 0)`;
+    raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.0005) ? requestAnimationFrame(tick) : 0;
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; go(); });
+  hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; go(); });
+})();
 
 /* workflow library (data + viewer in assets/library.js) */
 window.__pfIO = io;
