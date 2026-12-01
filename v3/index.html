@@ -392,8 +392,6 @@ html.shot .hero-fade{height:234px}
       <span class="row" data-line="0">Nazmus</span>
       <span class="row" data-line="1">Sakib</span>
     </h1>
-    <div class="hero-name echo e1" aria-hidden="true"><span class="row">Nazmus</span><span class="row">Sakib</span></div>
-    <div class="hero-name echo e2" aria-hidden="true"><span class="row">Nazmus</span><span class="row">Sakib</span></div>
     <div class="scroll-cue" data-hero>Scroll to enter</div>
     <div class="hero-meta" data-hero><span class="dot"></span>Sydney · Open to roles</div>
   </section>
@@ -610,7 +608,6 @@ function heroIn(){
   const at = (ms, fn) => setTimeout(fn, STATIC ? 0 : ms);
   at(0, () => document.querySelector(".p-img").classList.add("on"));
   at(0, () => document.querySelector("h1.hero-name").classList.add("on"));
-  at(700, () => document.querySelectorAll(".hero-name.echo").forEach(e => e.classList.add("on")));
   document.querySelectorAll("[data-role]").forEach((r, i) => at(200 + i * 80, () => r.classList.add("in-view")));
   at(400, () => document.querySelector(".hero-desc").classList.add("on"));
   at(900, () => document.querySelectorAll(".scroll-cue,.hero-meta").forEach(el => el.classList.add("on")));
@@ -637,15 +634,13 @@ document.querySelectorAll(".rv,[data-io]").forEach(el => STATIC ? el.classList.a
 
 /* hero: the name behind the photo shifts in perspective with the cursor; the photo stays still (desktop only) */
 (() => {
-  const hero = document.querySelector(".hero"), name = document.querySelector("h1.hero-name"), e1 = document.querySelector(".hero-name.e1"), e2 = document.querySelector(".hero-name.e2"), top = document.querySelector(".hero-top");
+  const hero = document.querySelector(".hero"), name = document.querySelector("h1.hero-name"), top = document.querySelector(".hero-top");
   if (STATIC || !matchMedia("(hover:hover) and (pointer:fine) and (min-width:769px)").matches) return;
   let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
   const tick = () => {
     x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-    // depth layers: front text barely moves, the solid name swings, the outlines sit deeper and travel further
+    // the name swings in 3D, the top text drifts a little the other way; the photo never moves
     name.style.transform = `translateY(6%) rotateY(${x * -16}deg) rotateX(${y * 9}deg) translate3d(${x * -50}px, ${y * -22}px, 0)`;
-    e1.style.transform = `translateY(6%) rotateY(${x * -22}deg) rotateX(${y * 12}deg) translate3d(${x * -230}px, ${y * -90}px, -160px)`;
-    e2.style.transform = `translateY(6%) rotateY(${x * -28}deg) rotateX(${y * 15}deg) translate3d(${x * -420}px, ${y * -160}px, -340px)`;
     // extruded depth on the solid name: a stack of darker copies that leans away from the cursor
     const dx = 1.2 + x * -4, dy = 1.6 + y * -3;
     name.style.textShadow = Array.from({ length: 14 }, (_, i) => `${(dx * (i + 1)).toFixed(1)}px ${(dy * (i + 1)).toFixed(1)}px 0 rgb(${120 - i * 6},${22 - i},${10})`).join(",");
