@@ -127,8 +127,13 @@ html.shot .hero-fade{height:234px}
 @media (min-width:1024px){.portrait{width:36vw}}
 .portrait{perspective:1400px}
 .portrait .p-inner{position:absolute;inset:0;transform-origin:50% 85%;will-change:transform}
-.hero{perspective:1600px}
-.hero-name{will-change:transform}
+.hero{perspective:1100px;perspective-origin:50% 60%}
+.hero-name{will-change:transform;transform-style:preserve-3d}
+.hero-name.echo{z-index:9;color:transparent;-webkit-text-stroke:2.5px rgba(255,59,29,.75);opacity:0;transition:opacity 1400ms ease-out;pointer-events:none}
+.hero-name.e2{z-index:8;-webkit-text-stroke:2px rgba(255,59,29,.38)}
+.hero-name.echo.on{opacity:1}
+.hero-top{will-change:transform}
+@media (max-width:768px){.hero-name.echo{display:none}}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;user-select:none;-webkit-user-drag:none}
 .portrait .p-img{opacity:0;transform:translateY(3%);transition:opacity 1100ms ease-out,transform 1400ms var(--ease-expo)}
 .portrait .p-img.on{opacity:1;transform:none}
@@ -387,6 +392,8 @@ html.shot .hero-fade{height:234px}
       <span class="row" data-line="0">Nazmus</span>
       <span class="row" data-line="1">Sakib</span>
     </h1>
+    <div class="hero-name echo e1" aria-hidden="true"><span class="row">Nazmus</span><span class="row">Sakib</span></div>
+    <div class="hero-name echo e2" aria-hidden="true"><span class="row">Nazmus</span><span class="row">Sakib</span></div>
     <div class="scroll-cue" data-hero>Scroll to enter</div>
     <div class="hero-meta" data-hero><span class="dot"></span>Sydney · Open to roles</div>
   </section>
@@ -593,7 +600,7 @@ function closeMenu(){ burger.classList.remove("open"); mm.classList.remove("open
 burger.addEventListener("click", () => { const o = !mm.classList.contains("open"); burger.classList.toggle("open", o); mm.classList.toggle("open", o); burger.setAttribute("aria-expanded", String(o)); if (lenis) o ? lenis.stop() : lenis.start(); });
 
 /* hero name: split letters */
-document.querySelectorAll(".hero-name .row").forEach(row => {
+document.querySelectorAll("h1.hero-name .row").forEach(row => {
   const line = +row.dataset.line, txt = row.textContent; row.textContent = "";
   [...txt].forEach((c, i) => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; s.style.setProperty("--d", line * 240 + i * 52); row.appendChild(s); });
 });
@@ -602,7 +609,8 @@ document.querySelectorAll(".hero-name .row").forEach(row => {
 function heroIn(){
   const at = (ms, fn) => setTimeout(fn, STATIC ? 0 : ms);
   at(0, () => document.querySelector(".p-img").classList.add("on"));
-  at(0, () => document.querySelector(".hero-name").classList.add("on"));
+  at(0, () => document.querySelector("h1.hero-name").classList.add("on"));
+  at(700, () => document.querySelectorAll(".hero-name.echo").forEach(e => e.classList.add("on")));
   document.querySelectorAll("[data-role]").forEach((r, i) => at(200 + i * 80, () => r.classList.add("in-view")));
   at(400, () => document.querySelector(".hero-desc").classList.add("on"));
   at(900, () => document.querySelectorAll(".scroll-cue,.hero-meta").forEach(el => el.classList.add("on")));
@@ -629,14 +637,22 @@ document.querySelectorAll(".rv,[data-io]").forEach(el => STATIC ? el.classList.a
 
 /* hero: the name behind the photo shifts in perspective with the cursor; the photo stays still (desktop only) */
 (() => {
-  const hero = document.querySelector(".hero"), inner = document.querySelector(".portrait .p-inner"), name = document.querySelector(".hero-name");
+  const hero = document.querySelector(".hero"), name = document.querySelector("h1.hero-name"), e1 = document.querySelector(".hero-name.e1"), e2 = document.querySelector(".hero-name.e2"), top = document.querySelector(".hero-top");
   if (STATIC || !matchMedia("(hover:hover) and (pointer:fine) and (min-width:769px)").matches) return;
   let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
   const tick = () => {
     x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-    name.style.transform = `translateY(6%) rotateY(${x * -5}deg) rotateX(${y * 4}deg) translate3d(${x * -26}px, ${y * -10}px, 0)`;
+    // depth layers: front text barely moves, the solid name swings, the outlines sit deeper and travel further
+    name.style.transform = `translateY(6%) rotateY(${x * -16}deg) rotateX(${y * 9}deg) translate3d(${x * -50}px, ${y * -22}px, 0)`;
+    e1.style.transform = `translateY(6%) rotateY(${x * -22}deg) rotateX(${y * 12}deg) translate3d(${x * -230}px, ${y * -90}px, -160px)`;
+    e2.style.transform = `translateY(6%) rotateY(${x * -28}deg) rotateX(${y * 15}deg) translate3d(${x * -420}px, ${y * -160}px, -340px)`;
+    // extruded depth on the solid name: a stack of darker copies that leans away from the cursor
+    const dx = 1.2 + x * -4, dy = 1.6 + y * -3;
+    name.style.textShadow = Array.from({ length: 14 }, (_, i) => `${(dx * (i + 1)).toFixed(1)}px ${(dy * (i + 1)).toFixed(1)}px 0 rgb(${120 - i * 6},${22 - i},${10})`).join(",");
+    top.style.transform = `translate3d(${x * 14}px, ${y * 8}px, 0)`;
     raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.0005) ? requestAnimationFrame(tick) : 0;
   };
+  tick();
   const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
   hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; go(); });
   hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; go(); });
