@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazmus Sakib · Sales × AI Automation</title>
+<meta name="description" content="Hi, I'm Naz. I close high-ticket deals and build the AI that sells them: CRM systems, n8n workflows and AI sales agents running in production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/naz-hero.webp">
+<script>
+  // Adaptive grid: scale root font above 1920px. Static mode for screenshots.
+  (function(){
+    var FONT_BASE=16, BASE_W=1920, COEF=0.6666;
+    function apply(){
+      var w=window.innerWidth, r=((BASE_W-w)/BASE_W)*100*COEF, s=FONT_BASE-(FONT_BASE*r)/100;
+      if(s>FONT_BASE) document.documentElement.style.fontSize=s+"px";
+      else document.documentElement.style.removeProperty("font-size");
+    }
+    apply(); addEventListener("resize",apply);
+    var d=document.documentElement;
+    d.classList.add("js");
+    if(/[?&]static\b/.test(location.search) || matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("static");
+    if(/[?&]shot\b/.test(location.search)) d.classList.add("shot");
+  })();
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+img,video{display:block;max-width:100%}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+
+:root{
+  --background:#08080a; --foreground:#f3f1ea; --surface:#111114; --surface-2:#17171b;
+  --muted:#807f78; --line:rgba(243,241,234,0.1); --line-strong:rgba(243,241,234,0.22);
+  --accent:#ff3b1d; --accent-2:#ff6a3d;
+  --gutter:2.5rem; --section:9rem;
+  --font-display:"Anton",sans-serif; --font-sans:"Onest",sans-serif;
+  --ease-expo:cubic-bezier(0.16,1,0.3,1);
+}
+html{font-size:16px;background:#08080a}
+@media (max-width:1920px){html{font-size:0.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw} :root{--gutter:16px}}
+
+body{background:#08080a;color:#f3f1ea;font-family:var(--font-sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:#ff3b1d;color:#08080a}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+main{position:relative;width:100%;overflow-x:hidden}
+
+/* type helpers */
+.display{font-family:var(--font-display);text-transform:uppercase;letter-spacing:-0.01em;font-weight:400}
+.eyebrow{display:flex;align-items:center;gap:.75rem;font-size:.8125rem;line-height:1.2;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:9999px;background:var(--accent);flex:none}
+.muted{color:var(--muted)}
+.accent{color:var(--accent)}
+
+/* line reveal */
+.ln{display:block;overflow:hidden;padding-block:.06em;margin-block:-.06em}
+.ln>span{display:block;transform:translateY(110%);transition:transform 900ms var(--ease-expo);transition-delay:calc(var(--i,0) * 90ms)}
+.in-view .ln>span,.in-view.ln>span{transform:none}
+/* block reveal */
+.rv{opacity:0;transform:translateY(var(--y,24px));transition:opacity 560ms var(--ease-expo),transform 560ms var(--ease-expo);transition-delay:var(--d,0ms)}
+.rv.in-view{opacity:1;transform:none}
+html.static .ln>span,html.static .rv,html.static .ch,html.static [data-hero],html.static .p-img,html.static .wd{transform:none!important;opacity:1!important;transition:none!important}
+html.static .preloader{display:none}
+html.shot .hero{min-height:900px}
+html.shot .portrait{height:774px}
+html.shot .hero-name{font-size:369px}
+html.shot .hero-fade{height:234px}
+
+/* ---------- Preloader ---------- */
+.preloader{position:fixed;inset:0;z-index:100;background:var(--background);display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding:var(--gutter);transition:transform 650ms cubic-bezier(0.22,1,0.36,1)}
+.preloader.wipe{transform:translateY(-100%)}
+.preloader .brand,.preloader .count{transition:opacity 300ms ease-out}
+.preloader.fade .brand,.preloader.fade .count{opacity:0}
+.preloader .brand{font-family:var(--font-display);font-size:1.75rem;line-height:1;text-transform:uppercase;letter-spacing:-0.01em}
+.preloader .count{font-family:var(--font-display);font-size:7.5rem;line-height:1;font-variant-numeric:tabular-nums}
+.preloader .count i{font-style:normal;color:var(--accent)}
+@media (max-width:639px){.preloader{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.75rem}}
+
+/* ---------- Nav ---------- */
+.site-header{position:fixed;inset-inline:0;top:0;z-index:50;pointer-events:none}
+.site-header nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;padding:1.5rem var(--gutter)}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo .mono{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:9999px;border:1px solid var(--line-strong);font-weight:600;letter-spacing:-0.01em;font-size:.9rem;background:rgba(8,8,10,.35);backdrop-filter:blur(6px)}
+.logo .nm{font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{position:relative;font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);transition:color 300ms}
+.nav-links a::after{content:"";position:absolute;bottom:-.25rem;left:0;height:1px;width:0;background:var(--accent);transition:width 340ms var(--ease-expo)}
+.nav-links a:hover{color:var(--foreground)}
+.nav-links a:hover::after{width:100%}
+.burger{display:none;width:2.5rem;height:2.5rem;flex-direction:column;align-items:center;justify-content:center;gap:.375rem}
+.burger span{display:block;height:.125rem;width:1.5rem;background:var(--foreground);transition:transform 300ms,opacity 300ms}
+.burger.open span:nth-child(1){transform:translateY(.5rem) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-.5rem) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:49;background:var(--background);display:flex;flex-direction:column;justify-content:center;padding-inline:var(--gutter);opacity:0;pointer-events:none;transition:opacity 450ms ease-out}
+.mmenu.open{opacity:1;pointer-events:auto}
+.mmenu a{display:block;font-family:var(--font-display);font-size:3.25rem;line-height:1;text-transform:uppercase;letter-spacing:-0.01em;padding:.4rem 0;opacity:0;transform:translateY(48px);transition:opacity 420ms ease-out,transform 420ms ease-out}
+.mmenu.open a{opacity:1;transform:none}
+@media (max-width:767px){.nav-links{display:none}.burger{display:flex}}
+@media (max-width:639px){.logo .nm{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+.hero-top{position:relative;z-index:30;display:flex;flex-direction:column;gap:2rem;padding:7rem var(--gutter) 0}
+@media (min-width:640px){.hero-top{flex-direction:row;align-items:flex-start;justify-content:space-between;padding-top:8rem}}
+.roles{font-family:var(--font-display);text-transform:uppercase;line-height:1.05;letter-spacing:-0.01em;font-size:1.75rem;font-weight:400}
+@media (min-width:640px){.roles{font-size:3.25rem}}
+.roles .ln>span{transition-duration:760ms}
+.hero-desc{max-width:26rem;color:var(--muted)}
+.hero-desc b{color:var(--foreground);font-weight:500}
+@media (min-width:640px){.hero-desc{text-align:right}}
+.hero-desc .cta{display:inline-flex;gap:1.25rem;margin-top:1.25rem;font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em}
+.hero-desc .cta a{color:var(--foreground);border-bottom:1px solid var(--line-strong);padding-bottom:.2rem;transition:color 300ms,border-color 300ms}
+.hero-desc .cta a:hover{color:var(--accent);border-color:var(--accent)}
+[data-hero]{opacity:0;transform:translateY(16px);transition:opacity 520ms var(--ease-expo),transform 520ms var(--ease-expo)}
+[data-hero].on{opacity:1;transform:none}
+
+.portrait{position:absolute;z-index:20;bottom:0;left:50%;transform:translateX(-50%);height:86vh;width:80vw;pointer-events:none}
+@media (min-width:640px){.portrait{width:48vw}}
+@media (min-width:1024px){.portrait{width:36vw}}
+.portrait .p-inner{position:absolute;inset:0}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;user-select:none;-webkit-user-drag:none}
+.portrait .p-img{opacity:0;transform:translateY(3%);transition:opacity 1100ms ease-out,transform 1400ms var(--ease-expo)}
+.portrait .p-img.on{opacity:1;transform:none}
+
+.hero-fade{position:absolute;inset-inline:0;bottom:0;z-index:20;height:26vh;background:linear-gradient(to bottom,transparent,#08080a);pointer-events:none}
+.hero-name{position:absolute;z-index:10;inset-inline:0;bottom:0;transform:translateY(6%);display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);text-transform:uppercase;line-height:.84;letter-spacing:-0.01em;color:var(--accent);font-size:13rem;font-weight:400;transition:transform 1200ms var(--ease-expo)}
+@media (min-width:640px){.hero-name{font-size:min(28rem,41vh)}}
+.hero-name .row{display:block;white-space:nowrap;overflow:hidden;padding-block:.08em .05em;margin-block:-.08em -.05em}
+.ch{display:inline-block;transform:translateY(100%);opacity:0;transition:transform 900ms var(--ease-expo),opacity 900ms var(--ease-expo);transition-delay:calc(var(--d) * 1ms)}
+.hero-name.on .ch{transform:none;opacity:1}
+.scroll-cue{position:absolute;z-index:30;bottom:2rem;left:var(--gutter);display:flex;align-items:center;gap:.75rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.scroll-cue::before{content:"";width:2.5rem;height:1px;background:var(--accent)}
+.hero-meta{position:absolute;z-index:30;bottom:2rem;right:var(--gutter);font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted);text-align:right}
+.hero-meta .dot{display:inline-block;width:.5rem;height:.5rem;border-radius:9999px;background:#3ddc84;margin-right:.6rem;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.5)}70%{box-shadow:0 0 0 .6rem rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+@media (max-width:639px){
+  .hero-meta{display:none}
+  .hero-name{font-size:7.4rem;line-height:.86}
+  .portrait{height:54vh;width:100vw}
+  .hero-desc .cta{display:none}
+}
+
+/* ---------- Marquee ---------- */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:2rem}
+.marquee .track{display:flex;width:max-content;flex-wrap:nowrap;animation:marquee 22s linear infinite}
+.marquee .w{display:flex;align-items:center;font-family:var(--font-display);font-size:3.25rem;line-height:1;text-transform:uppercase;letter-spacing:-0.01em;white-space:nowrap}
+.marquee .w::after{content:"";margin-inline:2rem;width:.625rem;height:.625rem;border-radius:9999px;background:var(--accent)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+.section{padding:var(--section) var(--gutter)}
+.h-sec{margin-top:1.5rem;font-family:var(--font-display);text-transform:uppercase;line-height:.95;letter-spacing:-0.01em;font-size:3.25rem;font-weight:400}
+@media (min-width:640px){.h-sec{font-size:5rem}}
+.lead{font-size:1.375rem;line-height:1.45;color:var(--muted)}
+.grid12{display:grid;grid-template-columns:1fr;gap:3rem}
+@media (min-width:1024px){.grid12{grid-template-columns:repeat(12,1fr);gap:var(--gutter)}}
+.head-row{display:flex;flex-direction:column;gap:1.5rem}
+@media (min-width:640px){.head-row{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.tag{font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+
+/* Story */
+.story-l{grid-column:span 6}
+.story-r{grid-column:span 6;padding-top:.5rem}
+.principles li{display:grid;grid-template-columns:auto 1fr;column-gap:1.5rem;border-top:1px solid var(--line);padding:2rem 0}
+.principles li:last-child{border-bottom:1px solid var(--line)}
+.principles .n{font-size:1.75rem;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+.principles h3{font-size:1.75rem;line-height:1.15;font-weight:600;letter-spacing:-0.01em}
+.principles p{margin-top:.75rem;max-width:44ch;color:var(--muted)}
+
+/* Work */
+.work{margin-top:4rem;display:grid;grid-template-columns:1fr;column-gap:var(--gutter);row-gap:4rem}
+@media (min-width:768px){.work{grid-template-columns:1fr 1fr}.work>li:nth-child(even){margin-top:6rem}}
+.work .rv{--y:60px;transition-duration:620ms}
+.media{position:relative;overflow:hidden;aspect-ratio:16/11;width:100%;border-radius:.125rem;background:radial-gradient(130% 130% at 30% 15%,var(--surface-2),var(--background))}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease-expo),filter 500ms ease-out;filter:grayscale(.85) brightness(.85)}
+.media::before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(120% 120% at 50% 120%,rgba(8,8,10,.7),transparent 60%);pointer-events:none}
+.media::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(120deg,transparent 30%,rgba(255,59,29,.35) 50%,transparent 70%);opacity:0;transform:translateX(-30%);transition:opacity 500ms ease-out,transform 900ms var(--ease-expo);pointer-events:none}
+.card:hover .media img{transform:scale(1.035);filter:none}
+.card:hover .media::after{opacity:1;transform:translateX(30%)}
+.media .ph{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:2rem}
+.media .ph b{display:block;font-family:var(--font-display);font-weight:400;font-size:3.25rem;line-height:1;text-transform:uppercase;letter-spacing:-0.01em;color:rgba(243,241,234,.12)}
+.media .ph span{display:block;margin-top:1rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.card .row{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1.25rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem}
+.card h3{font-size:1.75rem;line-height:1.15;font-weight:600;letter-spacing:-0.01em;transition:color 340ms ease-out}
+.card:hover h3{color:var(--accent)}
+.card .row p{margin-top:.5rem;max-width:42ch;color:var(--muted)}
+.card .meta{flex:none;text-align:right;font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.card .meta .out{margin-top:.5rem;font-weight:500;color:var(--accent)}
+@media (max-width:639px){.card .row{flex-direction:column;gap:.75rem}.card .meta{text-align:left;display:flex;gap:1rem}.card .meta .out{margin-top:0}}
+.card .cat{margin-top:.75rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+
+/* Screenshot frame (no hover distortion) */
+.shot{position:relative;border:1px solid var(--line-strong);border-radius:.6rem;overflow:hidden;background:#0d0d10;transition:border-color 300ms,transform 500ms var(--ease-expo),box-shadow 500ms}
+.shot .bar{display:flex;align-items:center;gap:.4rem;padding:.6rem .8rem;border-bottom:1px solid var(--line);background:#121215}
+.shot .bar i{width:.55rem;height:.55rem;border-radius:9999px;background:#2a2a30}
+.shot .bar i:first-child{background:var(--accent)}
+.shot .bar span{margin-left:.6rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.shot .pane{position:relative;aspect-ratio:16/10;overflow:hidden;background:#f4f4f6}
+.shot--dark .pane{background:#171717}
+.shot .pane img{position:absolute;inset:1rem;width:calc(100% - 2rem);height:calc(100% - 2rem);object-fit:contain}
+.work-shot .pane{aspect-ratio:16/11}
+.card:hover .shot,.wf:hover .shot{border-color:rgba(255,59,29,.55);transform:translateY(-4px);box-shadow:0 1.5rem 3rem -1.5rem rgba(255,59,29,.35)}
+.pane.hub{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:1.2rem;padding:1.6rem 2rem;background:radial-gradient(120% 120% at 20% 0%,#1d1d22,#121215)}
+.hub-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hub-top b{font-family:var(--font-display);font-weight:400;font-size:2.4rem;letter-spacing:0;color:var(--foreground)}
+.hub-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.hub-grid span{display:flex;justify-content:space-between;align-items:center;padding:.6rem .7rem;border:1px solid var(--line);border-radius:.4rem;font-size:.85rem;background:#18181c}
+.hub-grid em{font-style:normal;font-size:.75rem;color:#3ddc84}
+.hub-grid .off{opacity:.55}.hub-grid .off em{color:var(--accent)}
+.hub-foot{display:flex;gap:.5rem;flex-wrap:wrap}
+.hub-foot span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .6rem;border:1px solid var(--line-strong);border-radius:9999px;color:var(--muted)}
+
+/* Library */
+.wf{cursor:pointer;text-align:left;width:100%;display:block}
+.wf:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.wf .open{margin-top:.9rem;font-size:.8125rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--foreground);display:inline-flex;gap:.5rem}
+.wf .open::after{content:"↗";color:var(--accent)}
+/* Viewer */
+.viewer{margin:auto;width:min(92vw,110rem);max-height:90vh;padding:0;border:1px solid var(--line-strong);border-radius:1rem;background:#0c0c0f;color:var(--foreground);overflow:hidden}
+.viewer::backdrop{background:rgba(4,4,6,.82);backdrop-filter:blur(6px)}
+.viewer[open]{animation:vin 420ms var(--ease-expo)}
+@keyframes vin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.v-close{position:absolute;top:1rem;right:1rem;z-index:2;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:.5rem .8rem;border:1px solid var(--line-strong);border-radius:9999px;background:#0c0c0f}
+.v-close:hover{color:var(--foreground)}
+.v-grid{display:grid;grid-template-columns:minmax(0,1fr);max-height:90vh;overflow:auto}
+.v-grid>*{min-width:0}
+@media (min-width:1024px){.v-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.v-shot{padding:1.5rem;background:#08080a}
+.v-shot .pane{aspect-ratio:auto;height:min(72vh,46rem)}
+.shot .bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:1023px){.v-shot{padding:3.6rem 1rem 1rem}.v-shot .pane{height:42vh}.v-text{padding:1.5rem 1.25rem 2rem}.v-title{font-size:2rem}}
+.v-text{padding:2.5rem 2rem 2rem}
+.v-title{margin-top:1rem;font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:2.6rem;line-height:1;letter-spacing:-0.01em}
+.v-meta{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.v-meta span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .65rem;border:1px solid var(--line-strong);border-radius:9999px;color:var(--muted)}
+.v-meta span.hl{color:var(--accent);border-color:rgba(255,59,29,.5)}
+.v-what{margin-top:1.25rem;font-size:1.125rem;line-height:1.5}
+.v-sub{margin-top:1.75rem;font-size:.75rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.v-steps{margin-top:.75rem;counter-reset:st}
+.v-steps li{counter-increment:st;display:grid;grid-template-columns:2.2rem 1fr;gap:.25rem;padding:.6rem 0;border-top:1px solid var(--line);color:#cfcdc5}
+.v-steps li::before{content:counter(st,decimal-leading-zero);font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--accent);padding-top:.15rem}
+.v-why{margin-top:.6rem;color:#cfcdc5}
+
+/* Library (old) */
+.lib-tabs{display:flex;gap:.5rem;margin-top:3rem;flex-wrap:wrap}
+.lib-tabs button{font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;padding:.7rem 1.1rem;border:1px solid var(--line-strong);border-radius:9999px;color:var(--muted);transition:all 300ms}
+.lib-tabs button[aria-selected=true]{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.lib-grid{margin-top:2.5rem;display:grid;grid-template-columns:1fr;gap:var(--gutter)}
+@media (min-width:768px){.lib-grid{grid-template-columns:repeat(3,1fr)}}
+.wf{border-top:1px solid var(--line);padding-top:1.25rem}
+.wf .media{aspect-ratio:4/3}
+.wf .k{margin-top:1.25rem;display:flex;justify-content:space-between;gap:1rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.wf .k .accent{font-weight:500}
+.wf h4{margin-top:.6rem;font-size:1.375rem;line-height:1.25;font-weight:600;letter-spacing:-0.01em}
+.wf p{margin-top:.5rem;color:var(--muted)}
+.wf[hidden]{display:none}
+
+/* Impact */
+.stats{margin-top:4rem;display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media (min-width:640px){.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(2n){border-left:1px solid var(--line);padding-left:2rem}}
+@media (min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}.stats>div{border-left:1px solid var(--line);padding-left:2rem}.stats>div:nth-child(4n+1){border-left:0;padding-left:0}}
+.stats>div{display:flex;flex-direction:column;gap:1rem;border-bottom:1px solid var(--line);padding-block:2.5rem}
+@media (min-width:1024px){.stats>div{padding-block:3rem}}
+.stats dd{font-family:var(--font-display);font-size:6.5rem;line-height:1;letter-spacing:-0.01em;transition:color 340ms ease-out}
+.stats>div:hover dd{color:var(--accent)}
+.stats dt{max-width:20ch;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.stats-note{margin-top:1.5rem;font-size:.8125rem;letter-spacing:.06em;color:var(--muted)}
+
+/* Experience (template "Voices" interaction) */
+.xp{margin-top:4rem}
+.xp-list button{width:100%;display:flex;align-items:baseline;gap:1.25rem;border-top:1px solid var(--line);padding:1.75rem 0;text-align:left}
+.xp-list li:last-child button{border-bottom:1px solid var(--line)}
+.xp-list .i{font-size:.8125rem;font-variant-numeric:tabular-nums;letter-spacing:.18em;color:var(--muted);transition:color 300ms}
+.xp-list .t{flex:1}
+.xp-list .nm{display:block;font-size:1.75rem;line-height:1.15;font-weight:600;letter-spacing:-0.01em;color:var(--muted);transition:color 300ms}
+.xp-list .rl{display:block;margin-top:.25rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.xp-list .xbar{height:1px;width:0;background:var(--accent);align-self:center;transition:width 400ms var(--ease-expo)}
+.xp-list button.active .i{color:var(--accent)}
+.xp-list button.active .nm{color:var(--foreground)}
+.xp-list button.active .xbar{width:2.5rem}
+.xp-l{grid-column:span 5}
+.xp-r{grid-column:span 7}
+.xp-quote{max-width:34ch;font-size:1.75rem;line-height:1.3;font-weight:500;letter-spacing:-0.01em}
+.xp-quote .wd{display:inline-block;opacity:0;transform:translateY(18px);transition:opacity 520ms cubic-bezier(0.165,0.84,0.44,1),transform 520ms cubic-bezier(0.165,0.84,0.44,1);transition-delay:calc(var(--w) * 22ms)}
+.xp-quote.go .wd{opacity:1;transform:none}
+.xp-pts{margin-top:2rem;display:grid;gap:.9rem;max-width:52ch}
+.xp-pts li{display:grid;grid-template-columns:1.5rem 1fr;color:var(--muted)}
+.xp-pts li::before{content:"";width:.5rem;height:1px;background:var(--accent);margin-top:.8em}
+.xp-foot{margin-top:2rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+
+/* Contact */
+.contact{padding-top:var(--section);padding-inline:var(--gutter)}
+.contact .h-sec{max-width:18ch;font-size:5rem}
+@media (min-width:640px){.contact .h-sec{font-size:7.5rem}}
+.mail{margin-top:3rem;display:inline-flex;align-items:baseline;gap:1rem;font-size:1.75rem;font-weight:600;letter-spacing:-0.01em;word-break:break-all;transition:transform 340ms var(--ease-expo),color 340ms}
+@media (min-width:640px){.mail{font-size:5rem}}
+.mail .arr{color:var(--accent)}
+.mail:hover{transform:translateX(14px);color:var(--accent)}
+.contact-alt{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:2rem;font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.contact-alt a:hover{color:var(--foreground)}
+.foot{margin-top:var(--section);border-top:1px solid var(--line);padding:3rem 0;display:grid;grid-template-columns:1fr;gap:2.5rem}
+@media (min-width:1024px){.foot{grid-template-columns:repeat(12,1fr)}.foot .a{grid-column:span 6}.foot .b{grid-column:span 3}.foot .c{grid-column:span 3;text-align:right}}
+.foot .sig{font-family:var(--font-display);font-size:3.25rem;line-height:1;text-transform:uppercase;letter-spacing:-0.01em}
+.foot .small{margin-top:1rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.foot .b a{position:relative;display:inline-flex;align-items:center;gap:0;color:var(--muted);transition:color 300ms,gap 340ms}
+.foot .b a::before{content:"";width:0;height:1px;background:var(--accent);transition:width 340ms var(--ease-expo)}
+.foot .b a:hover{color:var(--foreground);gap:.6rem}
+.foot .b a:hover::before{width:1.5rem}
+.foot .b li+li{margin-top:.4rem}
+.foot .c p{font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+
+@media (prefers-reduced-motion: reduce){
+  .marquee .track{animation:none}
+  *{transition-duration:0ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="preloader" aria-hidden="true">
+  <div class="brand">Nazmus Sakib</div>
+  <div class="count"><span id="pc">0</span><i>%</i></div>
+</div>
+
+<header class="site-header">
+  <nav aria-label="Main">
+    <a class="logo" href="#top"><span class="mono">NS</span><span class="nm">Nazmus Sakib</span></a>
+    <ul class="nav-links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#library">Library</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<div class="mmenu" aria-hidden="true">
+  <a href="#story" style="transition-delay:120ms">Story</a>
+  <a href="#work" style="transition-delay:180ms">Work</a>
+  <a href="#library" style="transition-delay:240ms">Library</a>
+  <a href="#impact" style="transition-delay:300ms">Impact</a>
+  <a href="#experience" style="transition-delay:360ms">Experience</a>
+  <a href="#contact" style="transition-delay:420ms">Contact</a>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-top">
+      <h2 class="roles" aria-label="Closer, Builder, Automator, Operator">
+        <span class="ln" data-role><span>Closer</span></span>
+        <span class="ln" data-role><span>Builder</span></span>
+        <span class="ln" data-role><span>Automator</span></span>
+        <span class="ln" data-role><span>Operator</span></span>
+      </h2>
+      <div class="hero-desc" data-hero>
+        <p><b>Hi, I'm Naz.</b> I close high-ticket deals, and I build the AI that closes them: CRM systems, n8n workflows and AI sales agents running in production for real sales teams.</p>
+        <p class="cta"><a href="#work">See the work</a><a href="Nazmus-Sakib-CV.pdf" download>Download CV</a></p>
+      </div>
+    </div>
+
+    <div class="portrait" aria-hidden="false">
+      <div class="p-inner">
+        <img class="p-img" src="assets/naz-hero.webp" alt="Nazmus Sakib in a black suit and turtleneck" width="1536" height="1024">
+      </div>
+    </div>
+    <div class="hero-fade"></div>
+    <h1 class="hero-name" aria-label="Nazmus Sakib">
+      <span class="row" data-line="0">Nazmus</span>
+      <span class="row" data-line="1">Sakib</span>
+    </h1>
+    <div class="scroll-cue" data-hero>Scroll to enter</div>
+    <div class="hero-meta" data-hero><span class="dot"></span>Sydney · Open to roles</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee" aria-label="How I work">
+    <div class="track">
+      <span class="w">Sell First</span><span class="w">Build What Sells</span><span class="w">Automate The Boring</span><span class="w">Ship It Live</span><span class="w">Measure Everything</span>
+      <span class="w" aria-hidden="true">Sell First</span><span class="w" aria-hidden="true">Build What Sells</span><span class="w" aria-hidden="true">Automate The Boring</span><span class="w" aria-hidden="true">Ship It Live</span><span class="w" aria-hidden="true">Measure Everything</span>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section" id="story">
+    <div class="grid12">
+      <div class="story-l">
+        <div class="eyebrow rv">The Story</div>
+        <h2 class="h-sec" data-io style="max-width:16ch">
+          <span class="ln" style="--i:0"><span>I build for</span></span>
+          <span class="ln" style="--i:1"><span>salespeople</span></span>
+          <span class="ln" style="--i:2"><span>because I am one.</span></span>
+        </h2>
+        <p class="lead rv" style="margin-top:2rem;max-width:46ch">I studied Civil Engineering at Western Sydney University, then went into sales and never looked back. Face-to-face first, then high-ticket solar and battery deals from 2024. In 2025 I started automating my own sales work, and it grew into complete CRM systems and AI agents for whole teams. I still do both, every day.</p>
+      </div>
+      <div class="story-r">
+        <ul class="principles">
+          <li class="rv" style="--d:0ms"><span class="n">01</span><div><h3>Start where deals get lost</h3><p>I sell for a living, so I know which follow-up gets missed and which question kills a deal. That is where I build first.</p></div></li>
+          <li class="rv" style="--d:90ms"><span class="n">02</span><div><h3>Design before I build</h3><p>Every system starts with a scoping call and a map of the pipeline, the people and the handoffs. Then GoHighLevel, n8n or code.</p></div></li>
+          <li class="rv" style="--d:180ms"><span class="n">03</span><div><h3>Ship it, then tune it live</h3><p>Nothing counts until it runs on real leads. I watch the numbers, read the conversations and keep improving it.</p></div></li>
+          <li class="rv" style="--d:270ms"><span class="n">04</span><div><h3>Keep both skills sharp</h3><p>Selling keeps my builds honest. Building makes my selling faster. That mix is what I bring to a team.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow rv">Selected Work</div>
+        <h2 class="h-sec" data-io style="max-width:14ch">
+          <span class="ln" style="--i:0"><span>Systems that</span></span>
+          <span class="ln" style="--i:1"><span>sell every day.</span></span>
+        </h2>
+      </div>
+      <div class="tag rv">04 / Projects</div>
+    </div>
+    <ul class="work">
+      <li class="rv"><article class="card">
+        <figure class="shot shot--light work-shot"><figcaption class="bar"><i></i><i></i><i></i><span>GoHighLevel · lead routing</span></figcaption><div class="pane"><img loading="lazy" src="assets/wf/ghl-lead-routing.webp" alt="GoHighLevel lead routing workflow with business-hours branches"></div></figure>
+        <div class="row"><div><h3>Whole businesses in one CRM</h3><p>Complete GoHighLevel systems for five businesses: pipelines, fields, workflows, AI bots, ad tracking and API integrations, from first click to finished job.</p></div>
+          <div class="meta">2025 to now<div class="out">359 workflows</div></div></div>
+        <div class="cat">CRM architecture</div>
+      </article></li>
+      <li class="rv" style="--d:120ms"><article class="card">
+        <figure class="shot shot--light work-shot"><figcaption class="bar"><i></i><i></i><i></i><span>GoHighLevel · AI hand-off</span></figcaption><div class="pane"><img loading="lazy" src="assets/wf/ghl-ai-reply-handoff.webp" alt="Workflow that hands SMS and WhatsApp replies to the AI qualifier"></div></figure>
+        <div class="row"><div><h3>Three agents, one job</h3><p>A qualifier, a quoter and a closer written in TypeScript that plug into any GoHighLevel account and work every inbound lead over SMS, WhatsApp and voice.</p></div>
+          <div class="meta">2025 to now<div class="out">Day and night</div></div></div>
+        <div class="cat">AI sales agents</div>
+      </article></li>
+      <li class="rv"><article class="card">
+        <figure class="shot shot--dark work-shot"><figcaption class="bar"><i></i><i></i><i></i><span>n8n · AI caller</span></figcaption><div class="pane"><img loading="lazy" src="assets/wf/n8n-ai-caller-booking.webp" alt="n8n workflow where an AI caller checks the calendar and books mid-call"></div></figure>
+        <div class="row"><div><h3>An AI caller that books</h3><p>The agent checks the real calendar during the call, finds a free slot and books it. The appointment exists before the call ends.</p></div>
+          <div class="meta">2025 to now<div class="out">1,953 runs</div></div></div>
+        <div class="cat">Workflow automation</div>
+      </article></li>
+      <li class="rv" style="--d:120ms"><article class="card">
+        <figure class="shot shot--dark work-shot"><figcaption class="bar"><i></i><i></i><i></i><span>Lead hub · lead pool round</span></figcaption><div class="pane hub">
+          <div class="hub-top"><span>Round 2 · closes in 04:12</span><b>30 leads</b></div>
+          <div class="hub-grid"><span>Rep 1<em>2 +1</em></span><span>Rep 2<em>2</em></span><span>Rep 3<em>2 +1</em></span><span>Rep 4<em>2</em></span><span>Rep 5<em>2</em></span><span>Rep 6<em>2 +1</em></span><span>Rep 7<em>2</em></span><span>Rep 8<em>2</em></span><span class="off">Rep 9<em>flagged</em></span><span>Rep 10<em>2</em></span><span>Rep 11<em>2 +1</em></span><span>Rep 12<em>2</em></span></div>
+          <div class="hub-foot"><span>9 PM pipeline check</span><span>Callback limits</span><span>Merit bonus</span></div>
+        </div></figure>
+        <div class="row"><div><h3>Fair leads for a whole team</h3><p>A tool inside the CRM where 12+ reps request leads, a timed pool deals them out evenly, and a nightly check keeps every pipeline clean.</p></div>
+          <div class="meta">2026<div class="out">12+ reps</div></div></div>
+        <div class="cat">Internal tooling</div>
+      </article></li>
+    </ul>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="section" id="library">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow rv">The Workflow Library</div>
+        <h2 class="h-sec" data-io style="max-width:16ch">
+          <span class="ln" style="--i:0"><span>Open the hood.</span></span>
+        </h2>
+        <p class="lead rv" style="margin-top:1.5rem;max-width:50ch">Real workflows from the systems I run, with what each one does and why. Client names are left out on purpose.</p>
+      </div>
+      <div class="tag rv">14 workflows · GoHighLevel · n8n</div>
+    </div>
+    <div class="lib-tabs rv" role="tablist">
+      <button role="tab" aria-selected="true" data-f="all">All</button>
+      <button role="tab" aria-selected="false" data-f="ghl">GoHighLevel</button>
+      <button role="tab" aria-selected="false" data-f="n8n">n8n</button>
+    </div>
+    <div class="lib-grid" id="libGrid"></div>
+    <p class="stats-note rv">Real screenshots from my GoHighLevel accounts and n8n server, Dec 2026. Client names and calendar names are blurred or left out. Click any workflow to open it.</p>
+    <dialog class="viewer" id="viewer" aria-labelledby="vTitle">
+      <button class="v-close" aria-label="Close">Close ✕</button>
+      <div class="v-grid">
+        <div class="v-shot"><figure class="shot" id="vShot"><figcaption class="bar"><i></i><i></i><i></i><span id="vBar"></span></figcaption><div class="pane"><img id="vImg" alt=""></div></figure></div>
+        <div class="v-text">
+          <div class="eyebrow" id="vEyebrow"></div>
+          <h3 class="v-title" id="vTitle"></h3>
+          <div class="v-meta" id="vMeta"></div>
+          <p class="v-what" id="vWhat"></p>
+          <div class="v-sub">How it runs</div>
+          <ol class="v-steps" id="vSteps"></ol>
+          <div class="v-sub">Why it matters</div>
+          <p class="v-why" id="vWhy"></p>
+        </div>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="section" id="impact">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow rv">By The Numbers</div>
+        <h2 class="h-sec" data-io style="font-size:3.25rem;line-height:1">
+          <span class="ln" style="--i:0"><span>Measured on live systems.</span></span>
+        </h2>
+      </div>
+    </div>
+    <dl class="stats">
+      <div class="rv" style="--d:0ms"><dd>359</dd><dt>GoHighLevel workflows built across 5 businesses</dt></div>
+      <div class="rv" style="--d:110ms"><dd>262</dd><dt>Of them published and running now</dt></div>
+      <div class="rv" style="--d:220ms"><dd>1,953</dd><dt>n8n production runs, 93.2% successful</dt></div>
+      <div class="rv" style="--d:330ms"><dd>12+</dd><dt>Sales reps working leads through my hub</dt></div>
+    </dl>
+    <p class="stats-note rv">Numbers from the live GoHighLevel API and n8n Insights, 24 Nov 2026.</p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="eyebrow rv">Experience</div>
+    <h2 class="h-sec" data-io style="font-size:3.25rem;line-height:1">
+      <span class="ln" style="--i:0"><span>Where I've done this.</span></span>
+    </h2>
+    <div class="grid12 xp">
+      <div class="xp-l">
+        <ul class="xp-list">
+          <li><button class="active" data-x="0"><span class="i">01</span><span class="t"><span class="nm">AI Automation Consultant</span><span class="rl">Independent · 2025 to now</span></span><span class="xbar"></span></button></li>
+          <li><button data-x="1"><span class="i">02</span><span class="t"><span class="nm">Sales &amp; CRM Automation Lead</span><span class="rl">Solar &amp; battery retailer · 2024 to now</span></span><span class="xbar"></span></button></li>
+          <li><button data-x="2"><span class="i">03</span><span class="t"><span class="nm">Sales</span><span class="rl">Creative Activation · before 2024</span></span><span class="xbar"></span></button></li>
+          <li><button data-x="3"><span class="i">04</span><span class="t"><span class="nm">B. Engineering (Civil)</span><span class="rl">Western Sydney University · 2021</span></span><span class="xbar"></span></button></li>
+        </ul>
+      </div>
+      <div class="xp-r">
+        <blockquote><p class="xp-quote" id="xpq"></p></blockquote>
+        <ul class="xp-pts" id="xpp"></ul>
+        <div class="xp-foot" id="xpf"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer class="contact" id="contact">
+    <div class="eyebrow rv">Let's Talk</div>
+    <h2 class="h-sec" data-io>
+      <span class="ln" style="--i:0"><span>Got a sales team</span></span>
+      <span class="ln" style="--i:1"><span>drowning in busywork?</span></span>
+    </h2>
+    <p class="lead rv" style="margin-top:2rem;max-width:44ch">That's exactly where I start. Sydney based, happy to work remote. I read every message.</p>
+    <a class="mail rv" href="mailto:sakiboisc@gmail.com">sakiboisc@gmail.com <span class="arr">↗</span></a>
+    <div class="contact-alt rv"><a href="tel:+61469851652">0469 851 652</a><a href="Nazmus-Sakib-CV.pdf" download>Download CV</a></div>
+    <div class="foot">
+      <div class="a"><p class="sig">Nazmus Sakib</p><p class="small">Selling and building, every day.</p></div>
+      <nav class="b" aria-label="Elsewhere"><ul>
+        <li><a href="mailto:sakiboisc@gmail.com">Email</a></li>
+        <li><a href="tel:+61469851652">Phone</a></li>
+        <li><a href="Nazmus-Sakib-CV.pdf" download>CV (PDF)</a></li>
+      </ul></nav>
+      <div class="c"><p>© 2026 Nazmus Sakib.</p><p style="margin-top:.5rem">Carlingford, Sydney</p></div>
+    </div>
+  </footer>
+</main>
+
+<script type="importmap">{ "imports": { "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs" } }</script>
+<script type="module">
+const root = document.documentElement;
+const STATIC = root.classList.contains("static");
+let lenis = null;
+try {
+  const { default: Lenis } = await import("lenis");
+  lenis = new Lenis({ smoothWheel: true });
+  window.lenis = lenis;
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+} catch (e) { /* native scroll fallback */ }
+
+/* anchors */
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  const id = a.getAttribute("href"); const el = id === "#top" ? document.body : document.querySelector(id);
+  if (!el) return; e.preventDefault(); closeMenu();
+  lenis ? lenis.scrollTo(id === "#top" ? 0 : el, { offset: 0 }) : el.scrollIntoView({ behavior: "smooth" });
+}));
+
+/* mobile menu */
+const burger = document.querySelector(".burger"), mm = document.querySelector(".mmenu");
+function closeMenu(){ burger.classList.remove("open"); mm.classList.remove("open"); burger.setAttribute("aria-expanded","false"); lenis && lenis.start(); }
+burger.addEventListener("click", () => { const o = !mm.classList.contains("open"); burger.classList.toggle("open", o); mm.classList.toggle("open", o); burger.setAttribute("aria-expanded", String(o)); if (lenis) o ? lenis.stop() : lenis.start(); });
+
+/* hero name: split letters */
+document.querySelectorAll(".hero-name .row").forEach(row => {
+  const line = +row.dataset.line, txt = row.textContent; row.textContent = "";
+  [...txt].forEach((c, i) => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; s.style.setProperty("--d", line * 240 + i * 52); row.appendChild(s); });
+});
+
+/* hero sequence */
+function heroIn(){
+  const at = (ms, fn) => setTimeout(fn, STATIC ? 0 : ms);
+  at(0, () => document.querySelector(".p-img").classList.add("on"));
+  at(0, () => document.querySelector(".hero-name").classList.add("on"));
+  document.querySelectorAll("[data-role]").forEach((r, i) => at(200 + i * 80, () => r.classList.add("in-view")));
+  at(400, () => document.querySelector(".hero-desc").classList.add("on"));
+  at(900, () => document.querySelectorAll(".scroll-cue,.hero-meta").forEach(el => el.classList.add("on")));
+}
+
+/* preloader */
+const pre = document.querySelector(".preloader"), pc = document.getElementById("pc");
+if (STATIC) { pre.remove(); heroIn(); }
+else {
+  lenis && lenis.stop(); window.scrollTo(0, 0);
+  const t0 = performance.now(), dur = 2000;
+  (function tick(now){
+    const p = Math.min(1, (now - t0) / dur); pc.textContent = Math.round(p * 100);
+    if (p < 1) return requestAnimationFrame(tick);
+    pre.classList.add("fade");
+    setTimeout(() => { pre.classList.add("wipe"); heroIn(); }, 500);
+    setTimeout(() => { pre.style.pointerEvents = "none"; pre.remove(); lenis && lenis.start(); }, 1200);
+  })(t0);
+}
+
+/* in-view reveals */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } }), { threshold: 0 });
+document.querySelectorAll(".rv,[data-io]").forEach(el => STATIC ? el.classList.add("in-view") : io.observe(el));
+
+/* workflow library (data + viewer in assets/library.js) */
+window.__pfIO = io;
+await import("./assets/library.js");
+
+/* experience selector */
+const XP = [
+  { q: "I design and build complete sales systems for businesses: the CRM, the automations and the AI that works the leads.",
+    p: ["Full GoHighLevel systems for a photography studio, an electrical contractor, a construction company and an agency.", "15 n8n workflows in production: 1,953 runs at 93.2% success.", "AI qualifier, quoter and closer agents that work leads over SMS, WhatsApp and voice."],
+    f: "Independent AI Automation Consultant · Remote clients" },
+  { q: "I close high-ticket solar and battery deals, and I automated the CRM the whole sales team runs on.",
+    p: ["Close residential solar and battery deals by phone, text and in person.", "Help run the sales pipeline and its rules for a team of 12+ reps.", "Built the team's lead hub and 266 GoHighLevel workflows for the company CRM."],
+    f: "Sales Consultant & CRM Automation Lead · Sydney" },
+  { q: "Face-to-face sales taught me the part no CRM can: reading people and handling objections live.",
+    p: ["Sold directly to customers on activation campaigns.", "Built the objection-handling and closing skills I use today."],
+    f: "Sales · Creative Activation, Sydney" },
+  { q: "Engineering gave me the habit of designing the system before building it.",
+    p: ["Bachelor of Engineering (Civil), Western Sydney University, 2021.", "Earlier: Diploma of Engineering, Insearch (UTS pathway), 2016."],
+    f: "Education" }
+];
+const xq = document.getElementById("xpq"), xp = document.getElementById("xpp"), xf = document.getElementById("xpf");
+function showXP(i){
+  const d = XP[i];
+  xq.classList.remove("go");
+  xq.innerHTML = "“" + d.q.split(" ").map((w, k) => `<span class="wd" style="--w:${k}">${w}</span>`).join(" ") + "”";
+  xp.innerHTML = d.p.map(t => `<li>${t}</li>`).join("");
+  xf.textContent = d.f;
+  requestAnimationFrame(() => requestAnimationFrame(() => xq.classList.add("go")));
+  document.querySelectorAll(".xp-list button").forEach(b => b.classList.toggle("active", +b.dataset.x === i));
+}
+document.querySelectorAll(".xp-list button").forEach(b => ["mouseenter","focus","click"].forEach(ev => b.addEventListener(ev, () => showXP(+b.dataset.x))));
+showXP(0);
+</script>
+</body>
+</html>
